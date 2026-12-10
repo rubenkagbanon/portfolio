@@ -314,6 +314,9 @@ blockquote em { color: var(--blue); }
 .job-meta dt { color: var(--fg-2); font-size: 9.5px; margin-bottom: 6px; }
 .job-meta dd { font-weight: 500; font-size: 14.5px; }
 .job-desc { color: var(--fg-2); max-width: 68ch; }
+.job-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 26px; }
+.job-links a { font: italic 400 18px var(--serif); border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: color .3s; }
+.job-links a:hover { color: var(--blue); }
 .flow { margin-top: 30px; background: var(--pale); padding: 26px 28px 30px; --p: 0; }
 .flow > .mono { color: var(--ink-2); font-size: 9.5px; margin-bottom: 24px; }
 .flow ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
@@ -547,9 +550,10 @@ blockquote em { color: var(--blue); }
   .cards { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 820px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-photo { display: none; }
-  .hero-meta { grid-template-columns: 1fr 1fr; }
+  .hero-grid { grid-template-columns: auto 1fr; column-gap: 22px; row-gap: 28px; }
+  .hero-copy { grid-column: 1 / -1; }
+  .hero-photo { width: clamp(120px, 34vw, 190px); padding: 10px; }
+  .hero-meta { grid-column: 2; grid-template-columns: 1fr; gap: 14px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
