@@ -27,8 +27,8 @@
     <li>→ DevOps</li>
   </ul>
   <div class="intro-name">
-    <span class="intro-line"><span>Ruben</span></span>
-    <span class="intro-line"><em>Kagbanon</em></span>
+    <span class="intro-line l1"><span>R</span><span>u</span><span>b</span><span>e</span><span>n</span></span>
+    <span class="intro-line l2"><span>K</span><span>a</span><span>g</span><span>b</span><span>a</span><span>n</span><span>o</span><span>n</span></span>
   </div>
   <span class="mono intro-br">Abidjan — CI</span>
   <span class="mono intro-bl"><span id="introCount">00</span>%</span>
@@ -36,6 +36,7 @@
 
 <!-- ════════ HEADER ════════ -->
 <header class="header" id="header">
+  <span class="progress" id="progress"></span>
   <a href="#home" class="brand">Kagbanon Ruben <em>· Portfolio</em></a>
   <nav class="nav" aria-label="Main">
     <a href="#about" data-section="about">Profile</a>
@@ -62,7 +63,7 @@
     <a href="#experience"><span class="mono">03</span>Experience</a>
     <a href="#expertise"><span class="mono">04</span>Expertise</a>
     <a href="#projects"><span class="mono">05</span>Projects</a>
-    <a href="#certifications"><span class="mono">06</span>Credentials</a>
+    <a href="#shipped"><span class="mono">06</span>Everything I've built</a>
     <a href="#contact"><span class="mono">07</span>Contact</a>
   </nav>
   <div class="index-aside">
@@ -81,29 +82,29 @@
 
   <div class="hero-index">
     <a href="#p-fripy"><span class="mono">01</span><em>Fripy</em><small>mobile · react native</small></a>
-    <a href="#p-planex"><span class="mono">02</span><em>Planex</em><small>scheduling · web</small></a>
-    <a href="#p-econglobe"><span class="mono">03</span><em>EconGlobe</em><small>supabase · oauth</small></a>
-    <a href="#p-churn"><span class="mono">04</span><em>Churn prediction</em><small>ensemble · ML</small></a>
-    <a href="#p-sales"><span class="mono">05</span><em>Sales dashboard</em><small>SQL · Power BI</small></a>
+    <a href="#p-econglobe"><span class="mono">02</span><em>EconGlobe</em><small>supabase · oauth</small></a>
+    <a href="#p-planex"><span class="mono">03</span><em>Planex</em><small>scheduling · web</small></a>
+    <a href="#p-sales"><span class="mono">04</span><em>Sales pipeline</em><small>SQL · Power BI</small></a>
+    <a href="#p-churn"><span class="mono">05</span><em>Churn prediction</em><small>ensemble · ML</small></a>
   </div>
 
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="mono kicker rv">(Data Scientist &amp; Mobile Developer)</p>
+      <p class="mono kicker">(Data Scientist &amp; Mobile Developer)</p>
       <h1 class="hero-title split">I turn raw data into <em>clear decisions</em> and ideas into <em>real products.</em></h1>
-      <div class="hero-cta rv">
+      <div class="hero-cta">
         <a href="#projects" class="btn btn-dark">See my projects <span>→</span></a>
         <a href="#contact" class="btn btn-line">Contact me</a>
       </div>
     </div>
 
-    <figure class="hero-photo rv">
+    <figure class="hero-photo">
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <img src="noir.png" alt="Portrait of Kagbanon Ruben" width="432" height="577">
+      <div class="hero-photo-clip"><img src="hero-photo.jpg" alt="Portrait of Kagbanon Ruben" width="600" height="800"></div>
       <figcaption class="mono">( Kagbanon Ruben )</figcaption>
     </figure>
 
-    <dl class="hero-meta mono rv">
+    <dl class="hero-meta mono">
       <div><dt>Education</dt><dd>Bachelor in Data Science<br>African School of Economics</dd></div>
       <div><dt>Base</dt><dd>Abidjan, Côte d'Ivoire<br><span id="clock">--:--</span> GMT</dd></div>
       <div><dt>Status</dt><dd><i class="dot-live"></i>Available for opportunities</dd></div>
@@ -137,22 +138,25 @@
 
 <!-- ════════ ABOUT ════════ -->
 <section class="about tone-light" id="about" data-tone="light">
-  <div class="wrap about-grid">
-    <figure class="arch rv">
-      <img src="noir.png" alt="Kagbanon Ruben" width="432" height="577" loading="lazy">
-    </figure>
-    <div class="about-text">
-      <p class="mono sec-label rv">§ 01 &nbsp;Profile</p>
-      <p class="lead dropcap rv">My name is <strong>Ruben</strong>. I've always wanted to understand the <em>why</em> behind the numbers, so I studied it: a <strong>science baccalaureate (Series C)</strong> at École William Ponty, then a <strong>Bachelor in Data Science</strong> at the African School of Economics in Abidjan.</p>
-      <p class="rv">I specialise in turning complex datasets into actionable intelligence: predictive modelling, machine learning, data visualisation and business analytics.</p>
-      <p class="rv">I also build complete products: mobile apps with React Native &amp; Expo, Django backends, and DevOps tooling (Docker, GitLab CI/CD). I focus on solving real local problems with code and data.</p>
-      <blockquote class="rv">My rule: a model is only finished when it's <em>in someone's hands</em>, as a dashboard, an API or an app.</blockquote>
-      <p class="sign rv">Curious, adaptable and hands-on. <em>Always shipping.</em></p>
+  <div class="wrap">
+    <p class="mono sec-label rv">§ 01 &nbsp;Profile</p>
+    <h2 class="big-title about-title split">I work where data <em>meets real people.</em></h2>
+    <div class="about-grid">
+      <figure class="arch" id="arch">
+        <div class="arch-in"><img src="noir.png" alt="Kagbanon Ruben" width="432" height="577" loading="lazy"></div>
+      </figure>
+      <div class="about-text">
+        <p class="lead dropcap rv">My name is <strong>Ruben</strong>. I've always wanted to understand the <em>why</em> behind the numbers, so I studied it: a <strong>science baccalaureate (Series C)</strong> at École William Ponty, then a <strong>Bachelor in Data Science</strong> at the African School of Economics in Abidjan.</p>
+        <p class="rv">I specialise in turning complex datasets into actionable intelligence: predictive modelling, machine learning, data visualisation and business analytics.</p>
+        <p class="rv">I also build complete products: mobile apps with React Native &amp; Expo, Django backends, and DevOps tooling (Docker, GitLab CI/CD). I focus on solving real local problems with code and data.</p>
+        <blockquote class="rv">My rule: a model is only finished when it's <em>in someone's hands</em>, as a dashboard, an API or an app.</blockquote>
+        <p class="sign rv">Curious, adaptable and hands-on. <em>Always shipping.</em></p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ════════ EDUCATION (sticky timeline) ════════ -->
+<!-- ════════ EDUCATION (pinned) ════════ -->
 <section class="edu tone-dark" id="education" data-tone="dark">
   <div class="edu-sticky">
     <header class="edu-head">
@@ -162,11 +166,12 @@
     </header>
 
     <div class="edu-stage">
+      <div class="edu-nav">
+        <button class="edu-arrow" data-dir="-1" aria-label="Previous">↑</button>
+        <button class="edu-arrow" data-dir="1" aria-label="Next">↓</button>
+      </div>
       <article class="edu-item" data-from="2020" data-to="2023">
-        <div class="edu-years">
-          <span class="edu-from">— 2020</span>
-          <span class="edu-to">2023</span>
-        </div>
+        <div class="edu-years"><span class="edu-from">— 2020</span><span class="edu-to">2023</span></div>
         <div class="edu-info">
           <h3>École William Ponty</h3>
           <p class="edu-place">Abidjan, Côte d'Ivoire</p>
@@ -175,17 +180,48 @@
           <span class="mono edu-range">Sept 2020 — Jul 2023</span>
         </div>
       </article>
-      <article class="edu-item" data-from="2023" data-to="2026">
-        <div class="edu-years">
-          <span class="edu-from">— 2023</span>
-          <span class="edu-to">Today</span>
-        </div>
+      <article class="edu-item" data-from="2023" data-to="2024">
+        <div class="edu-years"><span class="edu-from">— 2023</span><span class="edu-to">2024</span></div>
         <div class="edu-info">
           <h3>African School of Economics</h3>
           <p class="edu-place">Abidjan, Côte d'Ivoire</p>
-          <p class="edu-degree">Bachelor <span>in Data Science · Year 4</span></p>
+          <p class="edu-degree">Bachelor 1 <span>in Data Science · Year 1</span></p>
+          <p class="edu-desc">Core foundations: mathematics, probability, economics and a first programming course.</p>
+          <ul class="edu-tags mono"><li>Mathematics</li><li>Probability</li><li>Economics</li><li>Python</li></ul>
+          <span class="mono edu-range">Sept 2023 — Jul 2024</span>
+        </div>
+      </article>
+      <article class="edu-item" data-from="2024" data-to="2025">
+        <div class="edu-years"><span class="edu-from">— 2024</span><span class="edu-to">2025</span></div>
+        <div class="edu-info">
+          <h3>African School of Economics</h3>
+          <p class="edu-place">Abidjan, Côte d'Ivoire</p>
+          <p class="edu-degree">Bachelor 2 <span>in Data Science · Year 2</span></p>
+          <p class="edu-desc">Statistical inference, databases and data analysis on real datasets.</p>
+          <ul class="edu-tags mono"><li>Statistics</li><li>SQL</li><li>Data Analysis</li></ul>
+          <span class="mono edu-range">Sept 2024 — Jul 2025</span>
+        </div>
+      </article>
+      <article class="edu-item" data-from="2025" data-to="2026">
+        <div class="edu-years"><span class="edu-from">— 2025</span><span class="edu-to">2026</span></div>
+        <div class="edu-info">
+          <h3>African School of Economics</h3>
+          <p class="edu-place">Abidjan, Côte d'Ivoire</p>
+          <p class="edu-degree">Bachelor 3 <span>in Data Science · Year 3</span></p>
+          <p class="edu-desc">Machine learning and econometrics, with applied modelling projects.</p>
+          <ul class="edu-tags mono"><li>Machine Learning</li><li>Econometrics</li><li>Modelling</li></ul>
+          <span class="mono edu-range">Sept 2025 — Jul 2026</span>
+        </div>
+      </article>
+      <article class="edu-item" data-from="2026" data-to="2027">
+        <div class="edu-years"><span class="edu-from">— 2026</span><span class="edu-to">Today</span></div>
+        <div class="edu-info">
+          <h3>African School of Economics</h3>
+          <p class="edu-place">Abidjan, Côte d'Ivoire</p>
+          <p class="edu-degree">Bachelor 4 <span>in Data Science · Year 4</span></p>
           <p class="edu-desc">Specialisation in machine learning, statistical analysis and big data processing.</p>
-          <span class="mono edu-range">Sept 2023 — Present</span>
+          <ul class="edu-tags mono"><li>Machine Learning</li><li>Statistics</li><li>Big Data</li><li>Econometrics</li></ul>
+          <span class="mono edu-range">Sept 2026 — Present</span>
         </div>
       </article>
     </div>
@@ -193,7 +229,7 @@
     <div class="edu-ruler" aria-hidden="true">
       <div class="edu-ticks"></div>
       <span class="edu-cursor"></span>
-      <div class="edu-labels mono"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="edu-labels mono"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
     </div>
   </div>
 </section>
@@ -202,76 +238,79 @@
 <section class="exp tone-light" id="experience" data-tone="light">
   <div class="wrap">
     <p class="mono sec-label rv">§ 03 &nbsp;Professional experience</p>
-    <h2 class="big-title split">Where data <em>meets the field.</em></h2>
 
     <article class="job">
-      <div class="job-num rv">01</div>
-      <div class="job-body">
-        <h3 class="rv">DevOps &amp; AI Intern <em>· TresorMoney | BMI WFS Tech</em></h3>
-        <dl class="job-meta rv">
-          <div><dt class="mono">Period</dt><dd>Sept — Dec 2026</dd></div>
-          <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
-          <div><dt class="mono">Status</dt><dd><i class="dot-live"></i>Current</dd></div>
-        </dl>
-        <p class="rv">Deployed Sonatype Nexus Repository (Docker, Nginx, LDAP), designed v4 of the GitLab CI/CD templates, and built the AI callbot “Lia” (LiveKit, Asterisk, DeepSeek, RAG).</p>
-        <div class="flow rv">
-          <p class="mono">The delivery chain during the internship</p>
-          <ol>
-            <li><b>Nexus Repository</b><small>Docker · Nginx · LDAP</small></li>
-            <li><b>CI/CD templates v4</b><small>GitLab</small></li>
-            <li><b>Callbot “Lia”</b><small>LiveKit · Asterisk</small></li>
-            <li><b>RAG pipeline</b><small>DeepSeek</small></li>
-          </ol>
-        </div>
+      <header class="job-head">
+        <p class="job-kicker rv"><em>DevOps &amp; AI internship at</em><span class="mono">01 / 04</span></p>
+        <h3 class="job-company split">TresorMoney</h3>
+        <p class="job-sub rv">BMI WFS Tech <span>—</span> <em>delivery tooling &amp; an AI callbot</em></p>
+      </header>
+      <dl class="job-meta rv">
+        <div><dt class="mono">Period</dt><dd>Sept — Dec 2026</dd></div>
+        <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
+        <div><dt class="mono">Status</dt><dd><i class="dot-live"></i>Current</dd></div>
+      </dl>
+      <p class="job-desc rv">Deployed Sonatype Nexus Repository (Docker, Nginx, LDAP), designed v4 of the GitLab CI/CD templates, and built the AI callbot “Lia” (LiveKit, Asterisk, DeepSeek, RAG).</p>
+      <div class="flow rv">
+        <p class="mono">The delivery chain during the internship</p>
+        <ol>
+          <li><b>Nexus Repository</b><small>Docker · Nginx · LDAP</small></li>
+          <li><b>CI/CD templates v4</b><small>GitLab</small></li>
+          <li><b>Callbot “Lia”</b><small>LiveKit · Asterisk</small></li>
+          <li><b>RAG pipeline</b><small>DeepSeek</small></li>
+        </ol>
       </div>
     </article>
 
     <article class="job">
-      <div class="job-num rv">02</div>
-      <div class="job-body">
-        <h3 class="rv">Django Backend Developer <em>· African School of Economics</em></h3>
-        <dl class="job-meta rv">
-          <div><dt class="mono">Period</dt><dd>Jul — Aug 2026</dd></div>
-          <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
-          <div><dt class="mono">Stack</dt><dd>Django 5 · PostgreSQL</dd></div>
-        </dl>
-        <p class="rv">Built the general accounting module (OHADA-compliant) of an internal finance app with Django 5 &amp; PostgreSQL, including a full audit trail.</p>
-        <div class="flow rv">
-          <p class="mono">From the spec to the module</p>
-          <ol>
-            <li><b>OHADA rules</b><small>chart of accounts</small></li>
-            <li><b>Data model</b><small>PostgreSQL</small></li>
-            <li><b>Accounting module</b><small>Django 5</small></li>
-            <li><b>Audit trail</b><small>full traceability</small></li>
-          </ol>
-        </div>
+      <header class="job-head">
+        <p class="job-kicker rv"><em>Django backend developer at</em><span class="mono">02 / 04</span></p>
+        <h3 class="job-company split">African School of Economics</h3>
+        <p class="job-sub rv">Internal finance app <span>—</span> <em>OHADA accounting module</em></p>
+      </header>
+      <dl class="job-meta rv">
+        <div><dt class="mono">Period</dt><dd>Jul — Aug 2026</dd></div>
+        <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
+        <div><dt class="mono">Stack</dt><dd>Django 5 · PostgreSQL</dd></div>
+      </dl>
+      <p class="job-desc rv">Built the general accounting module (OHADA-compliant) of an internal finance app with Django 5 &amp; PostgreSQL, including a full audit trail.</p>
+      <div class="flow rv">
+        <p class="mono">From the spec to the module</p>
+        <ol>
+          <li><b>OHADA rules</b><small>chart of accounts</small></li>
+          <li><b>Data model</b><small>PostgreSQL</small></li>
+          <li><b>Accounting module</b><small>Django 5</small></li>
+          <li><b>Audit trail</b><small>full traceability</small></li>
+        </ol>
       </div>
     </article>
 
     <article class="job">
-      <div class="job-num rv">03</div>
-      <div class="job-body">
-        <h3 class="rv">Project Manager &amp; Research Assistant <em>· ASE | Yodan Consulting</em></h3>
-        <dl class="job-meta rv">
-          <div><dt class="mono">Period</dt><dd>Feb — Mar 2026</dd></div>
-          <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
-          <div><dt class="mono">Team</dt><dd>5 data analysts</dd></div>
-        </dl>
-        <p class="rv">Led a team of five data analysts to design and deploy a Streamlit-based web application for HR analytics.</p>
-      </div>
+      <header class="job-head">
+        <p class="job-kicker rv"><em>Project manager &amp; research assistant at</em><span class="mono">03 / 04</span></p>
+        <h3 class="job-company split">Yodan Consulting</h3>
+        <p class="job-sub rv">with the African School of Economics <span>—</span> <em>HR analytics</em></p>
+      </header>
+      <dl class="job-meta rv">
+        <div><dt class="mono">Period</dt><dd>Feb — Mar 2026</dd></div>
+        <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
+        <div><dt class="mono">Team</dt><dd>5 data analysts</dd></div>
+      </dl>
+      <p class="job-desc rv">Led a team of five data analysts to design and deploy a Streamlit-based web application for HR analytics.</p>
     </article>
 
     <article class="job">
-      <div class="job-num rv">04</div>
-      <div class="job-body">
-        <h3 class="rv">Data Analyst &amp; Application Developer <em>· Groupe Scolaire Vatican</em></h3>
-        <dl class="job-meta rv">
-          <div><dt class="mono">Period</dt><dd>Feb — Jul 2025</dd></div>
-          <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
-          <div><dt class="mono">Focus</dt><dd>Scheduling</dd></div>
-        </dl>
-        <p class="rv">Designed and implemented a dynamic timetable management application to optimise school scheduling processes.</p>
-      </div>
+      <header class="job-head">
+        <p class="job-kicker rv"><em>Data analyst &amp; application developer at</em><span class="mono">04 / 04</span></p>
+        <h3 class="job-company split">Groupe Scolaire Vatican</h3>
+        <p class="job-sub rv">School administration <span>—</span> <em>timetable management</em></p>
+      </header>
+      <dl class="job-meta rv">
+        <div><dt class="mono">Period</dt><dd>Feb — Jul 2025</dd></div>
+        <div><dt class="mono">Location</dt><dd>Abidjan</dd></div>
+        <div><dt class="mono">Focus</dt><dd>Scheduling</dd></div>
+      </dl>
+      <p class="job-desc rv">Designed and implemented a dynamic timetable management application to optimise school scheduling processes.</p>
     </article>
 
     <div class="exp-cta rv"><a href="CV_Ruben_Kagbanon_2026.pdf" class="btn btn-dark" target="_blank" rel="noopener">Download full CV <span>↓</span></a></div>
@@ -286,32 +325,32 @@
 
     <div class="acc">
       <details class="acc-item rv" open>
-        <summary><span class="mono">01</span><span class="acc-title">AI &amp; <em>Machine Learning</em></span><span class="acc-plus"></span></summary>
-        <div class="acc-body">
+        <summary><span class="mono">01</span><span class="acc-title">AI &amp; <em>Machine Learning</em></span><span class="acc-badge mono">Core</span><span class="acc-plus"></span></summary>
+        <div class="acc-body"><div class="acc-inner">
           <p>Models that predict, classify and segment: from ensemble methods for churn to CNNs for medical imaging and fine-tuned transformers for French NLP.</p>
           <div class="chips"><span>Scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>PyTorch</span><span>Keras</span><span>HuggingFace</span><span>LangChain</span><span>MLflow</span></div>
-        </div>
+        </div></div>
       </details>
       <details class="acc-item rv">
-        <summary><span class="mono">02</span><span class="acc-title">Data Analysis &amp; <em>Business Intelligence</em></span><span class="acc-plus"></span></summary>
-        <div class="acc-body">
+        <summary><span class="mono">02</span><span class="acc-title">Data Analysis &amp; <em>Business Intelligence</em></span><span class="acc-badge mono">Core</span><span class="acc-plus"></span></summary>
+        <div class="acc-body"><div class="acc-inner">
           <p>From raw CRM exports to clean pipelines and interactive dashboards that cut reporting time and make the numbers readable for decision-makers.</p>
           <div class="chips"><span>Python / Pandas</span><span>SQL / PostgreSQL</span><span>R</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Plotly</span><span>Streamlit</span></div>
-        </div>
+        </div></div>
       </details>
       <details class="acc-item rv">
         <summary><span class="mono">03</span><span class="acc-title">Mobile &amp; <em>Web Development</em></span><span class="acc-plus"></span></summary>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <p>Products built solo from concept to code: React Native &amp; Expo apps, Django backends, Supabase auth and live web platforms.</p>
           <div class="chips"><span>React Native</span><span>Expo</span><span>Django</span><span>Supabase</span><span>React</span><span>FastAPI</span><span>HTML / CSS / JS</span></div>
-        </div>
+        </div></div>
       </details>
       <details class="acc-item rv">
         <summary><span class="mono">04</span><span class="acc-title">DevOps &amp; <em>Tooling</em></span><span class="acc-plus"></span></summary>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <p>Containerised services, artefact repositories and CI/CD templates so teams can ship reliably.</p>
           <div class="chips"><span>Docker</span><span>GitLab CI/CD</span><span>Nexus</span><span>Nginx</span><span>Git / GitHub</span><span>Airflow</span></div>
-        </div>
+        </div></div>
       </details>
     </div>
   </div>
@@ -322,7 +361,7 @@
   <div class="wrap">
     <p class="mono sec-label rv">§ 05 &nbsp;Toolbox</p>
     <h2 class="big-title split">The tools, <em>and where they lead.</em></h2>
-    <p class="muted rv">Hover over a tool to see which areas it serves.</p>
+    <p class="muted rv">Hover over a tool or an area to see the links.</p>
 
     <div class="tb" id="toolboxMap">
       <svg class="tb-svg" id="tbSvg" aria-hidden="true"></svg>
@@ -352,20 +391,20 @@
   </div>
 </section>
 
-<!-- ════════ PROJECTS (stacked) ════════ -->
-<section class="projects" id="projects" data-tone="dark">
-  <header class="proj-intro tone-dark">
+<!-- ════════ FEATURED PROJECTS (stacked) ════════ -->
+<section class="projects tone-dark" id="projects" data-tone="dark">
+  <header class="proj-intro">
     <div class="wrap">
       <p class="mono sec-label">§ 06 &nbsp;Selected projects</p>
-      <h2 class="big-title split">Nine projects, <em>one method:</em> understand, model, ship.</h2>
+      <h2 class="big-title split">Six projects, <em>one method:</em> understand, model, ship.</h2>
     </div>
   </header>
 
   <article class="slide tone-dark" id="p-fripy">
     <div class="wrap slide-grid">
       <div class="slide-copy">
-        <p class="mono">01 / 09 &nbsp;·&nbsp; Mobile &amp; Web &nbsp;·&nbsp; USG Tremplin</p>
-        <h3>Fripy, <em>a fashion marketplace app</em></h3>
+        <p class="mono">01 / 06 &nbsp;·&nbsp; Mobile &amp; Web &nbsp;·&nbsp; USG Tremplin</p>
+        <h3>Fripy — <em>a fashion marketplace app</em></h3>
         <p>A mobile and web app to buy and sell clothes, customise T-shirts and book providers (photographers, delivery) in one place instead of on social networks. Built solo from concept to code (v2 in progress) and entered in the USG Tremplin competition.</p>
         <div class="chips"><span>Mobile</span><span>React Native</span><span>Expo</span></div>
         <a href="fripy-demo.mp4" class="slide-link" target="_blank" rel="noopener">Watch the demo ↗</a>
@@ -376,75 +415,36 @@
     </div>
   </article>
 
-  <article class="slide tone-blue" id="p-planex">
+  <article class="slide tone-blue" id="p-econglobe">
     <div class="wrap slide-grid">
       <div class="slide-copy">
-        <p class="mono">02 / 09 &nbsp;·&nbsp; Web app &nbsp;·&nbsp; Live</p>
-        <h3>Planex, <em>a school timetable generator</em></h3>
+        <p class="mono">02 / 06 &nbsp;·&nbsp; Web platform &nbsp;·&nbsp; Bilingual</p>
+        <h3>EconGlobe — <em>a research publishing platform</em></h3>
+        <p>A bilingual platform for publishing research and ideas, with Google OAuth via Supabase and email integration.</p>
+        <div class="chips"><span>HTML / CSS / JS</span><span>Supabase</span><span>Google OAuth</span><span>EmailJS</span></div>
+        <a href="https://www.econglobe.com" class="slide-link" target="_blank" rel="noopener">Visit econglobe.com ↗</a>
+        <a href="econglobe-demo.mp4" class="slide-link slide-link-2" target="_blank" rel="noopener">Watch the showreel ↗</a>
+      </div>
+      <div class="slide-visual browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="mono">econglobe.com</span></div>
+        <video src="econglobe-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="EconGlobe showreel"></video>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide tone-light" id="p-planex">
+    <div class="wrap slide-grid">
+      <div class="slide-copy">
+        <p class="mono">03 / 06 &nbsp;·&nbsp; Web app &nbsp;·&nbsp; Live</p>
+        <h3>Planex — <em>a school timetable generator</em></h3>
         <p>Generates conflict-free timetables for Ivorian middle and high schools, following the official MENA hour grid. Live and online.</p>
         <div class="chips"><span>Web App</span><span>Scheduling</span><span>Constraints</span></div>
         <a href="https://planexci.netlify.app/" class="slide-link" target="_blank" rel="noopener">Open Planex ↗</a>
+        <a href="planex-demo.mp4" class="slide-link slide-link-2" target="_blank" rel="noopener">Watch the showreel ↗</a>
       </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <g stroke="currentColor" fill="none" stroke-width="1">
-            <rect x="20" y="20" width="280" height="180" pathLength="1"/>
-            <path d="M76 20V200M132 20V200M188 20V200M244 20V200M20 56H300M20 92H300M20 128H300M20 164H300" pathLength="1" opacity=".45"/>
-          </g>
-          <g class="fill-cells">
-            <rect x="80" y="60" width="48" height="28"/><rect x="136" y="96" width="48" height="28"/><rect x="192" y="60" width="48" height="28"/>
-            <rect x="248" y="132" width="48" height="28"/><rect x="80" y="168" width="48" height="28"/><rect x="24" y="96" width="48" height="28"/>
-            <rect x="192" y="132" width="48" height="28"/><rect x="136" y="24" width="48" height="28"/>
-          </g>
-        </svg>
-        <span class="mono vis-cap">0 conflicts · MENA grid</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="slide tone-dark" id="p-econglobe">
-    <div class="wrap slide-grid">
-      <div class="slide-copy">
-        <p class="mono">03 / 09 &nbsp;·&nbsp; Web platform &nbsp;·&nbsp; Bilingual</p>
-        <h3>EconGlobe, <em>a research publishing platform</em></h3>
-        <p>A bilingual platform for publishing research and ideas, with Google OAuth via Supabase and email integration.</p>
-        <div class="chips"><span>Web</span><span>Supabase</span><span>OAuth</span></div>
-        <a href="https://www.econglobe.com" class="slide-link" target="_blank" rel="noopener">Visit econglobe.com ↗</a>
-      </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <g stroke="currentColor" fill="none" stroke-width="1">
-            <circle cx="160" cy="110" r="86" pathLength="1"/>
-            <ellipse cx="160" cy="110" rx="40" ry="86" pathLength="1" opacity=".6"/>
-            <ellipse cx="160" cy="110" rx="70" ry="86" pathLength="1" opacity=".35"/>
-            <path d="M74 110H246M86 66H234M86 154H234" pathLength="1" opacity=".5"/>
-          </g>
-          <g class="pts"><circle cx="128" cy="78" r="3.5"/><circle cx="200" cy="96" r="3.5"/><circle cx="150" cy="150" r="3.5"/><circle cx="212" cy="140" r="3.5"/></g>
-        </svg>
-        <span class="mono vis-cap">FR · EN · Google OAuth</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="slide tone-blue" id="p-churn">
-    <div class="wrap slide-grid">
-      <div class="slide-copy">
-        <p class="mono">04 / 09 &nbsp;·&nbsp; Machine learning</p>
-        <h3>Churn prediction, <em>ensemble model</em></h3>
-        <p>A customer churn prediction system using ensemble methods, reaching 97% accuracy, integrated with a real-time dashboard for business teams.</p>
-        <div class="chips"><span>ML</span><span>Python</span><span>Scikit-learn</span></div>
-        <a href="https://github.com/rubenkagbanon?tab=repositories" class="slide-link" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <path d="M40 110H280" stroke="currentColor" stroke-width="1" pathLength="1"/>
-          <g stroke="currentColor" fill="none" stroke-width="1.2">
-            <circle cx="40" cy="110" r="14" pathLength="1"/><circle cx="120" cy="110" r="14" pathLength="1"/><circle cx="200" cy="110" r="14" pathLength="1"/><circle cx="280" cy="110" r="14" pathLength="1"/>
-          </g>
-          <g class="pts"><circle cx="40" cy="110" r="4"/><circle cx="120" cy="110" r="4"/><circle cx="200" cy="110" r="4"/><circle cx="280" cy="110" r="4"/></g>
-          <g class="svg-lbl"><text x="40" y="78">CRM DATA</text><text x="120" y="150">FEATURES</text><text x="200" y="78">ENSEMBLE</text><text x="280" y="150">DASHBOARD</text></g>
-        </svg>
-        <span class="mono vis-cap">accuracy 97%</span>
+      <div class="slide-visual browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="mono">planexci.netlify.app</span></div>
+        <video src="planex-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Planex showreel"></video>
       </div>
     </div>
   </article>
@@ -452,118 +452,65 @@
   <article class="slide tone-dark" id="p-sales">
     <div class="wrap slide-grid">
       <div class="slide-copy">
-        <p class="mono">05 / 09 &nbsp;·&nbsp; Analytics</p>
-        <h3>Sales intelligence, <em>a dashboard</em></h3>
+        <p class="mono">04 / 06 &nbsp;·&nbsp; Analytics pipeline</p>
+        <h3>Sales intelligence — <em>from CRM to dashboard</em></h3>
         <p>An end-to-end analytics pipeline from raw CRM data to interactive Power BI dashboards, cutting reporting time by 80%.</p>
-        <div class="chips"><span>Analytics</span><span>SQL</span><span>Power BI</span></div>
+        <div class="chips"><span>Analytics</span><span>SQL</span><span>Python</span><span>Power BI</span></div>
         <a href="https://github.com/rubenkagbanon?tab=repositories" class="slide-link" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <g stroke="currentColor" fill="none" stroke-width="1" opacity=".5">
-            <rect x="16" y="16" width="140" height="88" pathLength="1"/><rect x="164" y="16" width="140" height="88" pathLength="1"/><rect x="16" y="112" width="288" height="92" pathLength="1"/>
-          </g>
-          <g class="fill-cells"><rect x="34" y="62" width="12" height="30"/><rect x="54" y="46" width="12" height="46"/><rect x="74" y="54" width="12" height="38"/><rect x="94" y="34" width="12" height="58"/><rect x="114" y="42" width="12" height="50"/></g>
-          <circle cx="234" cy="60" r="28" stroke="currentColor" stroke-width="8" fill="none" opacity=".25"/>
-          <circle cx="234" cy="60" r="28" stroke="var(--gold)" stroke-width="8" fill="none" pathLength="1" class="donut"/>
-          <path d="M30 180C70 130 100 190 140 160S210 130 250 150 290 140 292 136" stroke="currentColor" fill="none" stroke-width="1.5" pathLength="1"/>
-        </svg>
-        <span class="mono vis-cap">reporting time −80%</span>
-      </div>
+      <div class="slide-visual vis" data-vis="pipeline"><span class="mono vis-cap">reporting time −80%</span></div>
     </div>
   </article>
 
-  <article class="slide tone-blue" id="p-sentiment">
+  <article class="slide tone-light" id="p-churn">
     <div class="wrap slide-grid">
       <div class="slide-copy">
-        <p class="mono">06 / 09 &nbsp;·&nbsp; NLP</p>
-        <h3>Sentiment analysis, <em>a French BERT API</em></h3>
-        <p>A BERT model fine-tuned for French sentiment analysis on social media data, deployed as a REST API with FastAPI and serving 1,000+ requests a minute.</p>
-        <div class="chips"><span>NLP</span><span>Transformers</span><span>HuggingFace</span><span>FastAPI</span></div>
+        <p class="mono">05 / 06 &nbsp;·&nbsp; Machine learning</p>
+        <h3>Churn prediction — <em>ensemble model</em></h3>
+        <p>A customer churn prediction system using ensemble methods, reaching 97% accuracy, integrated with a real-time dashboard for business teams.</p>
+        <div class="chips"><span>ML</span><span>Python</span><span>Scikit-learn</span></div>
         <a href="https://github.com/rubenkagbanon?tab=repositories" class="slide-link" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <g stroke="currentColor" stroke-width=".8" opacity=".55" pathLength="1">
-            <path pathLength="1" d="M60 50L160 80M60 50L160 140M60 110L160 80M60 110L160 140M60 170L160 80M60 170L160 140M160 80L260 110M160 140L260 110M60 50L160 110M60 170L160 110M160 110L260 110M60 110L160 110"/>
-          </g>
-          <g stroke="currentColor" fill="var(--bg)" stroke-width="1.2">
-            <circle cx="60" cy="50" r="9"/><circle cx="60" cy="110" r="9"/><circle cx="60" cy="170" r="9"/>
-            <circle cx="160" cy="80" r="9"/><circle cx="160" cy="110" r="9"/><circle cx="160" cy="140" r="9"/>
-          </g>
-          <circle cx="260" cy="110" r="12" fill="var(--gold)"/>
-        </svg>
-        <span class="mono vis-cap">1,000+ req/min</span>
-      </div>
+      <div class="slide-visual vis" data-vis="cluster"><span class="mono vis-cap">accuracy 97%</span></div>
     </div>
   </article>
 
-  <article class="slide tone-dark" id="p-africa">
+  <article class="slide tone-blue" id="p-stock">
     <div class="wrap slide-grid">
       <div class="slide-copy">
-        <p class="mono">07 / 09 &nbsp;·&nbsp; Visualisation</p>
-        <h3>Africa economic data, <em>an explorer</em></h3>
-        <p>An interactive geospatial dashboard exploring economic indicators across African countries. Built with Plotly Dash and deployed on Heroku.</p>
-        <div class="chips"><span>Visualization</span><span>Plotly</span><span>Dash</span></div>
-        <a href="https://github.com/rubenkagbanon?tab=repositories" class="slide-link" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="dotmap" id="dotmap" aria-hidden="true"></svg>
-        <span class="mono vis-cap">54 countries · indicators</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="slide tone-blue" id="p-medical">
-    <div class="wrap slide-grid">
-      <div class="slide-copy">
-        <p class="mono">08 / 09 &nbsp;·&nbsp; Deep learning</p>
-        <h3>Medical imaging, <em>a CNN classifier</em></h3>
-        <p>A convolutional neural network for chest X-ray classification (pneumonia detection) with 94% sensitivity. Built with TensorFlow &amp; Keras.</p>
-        <div class="chips"><span>ML</span><span>Deep Learning</span><span>CNN</span></div>
-        <a href="https://github.com/rubenkagbanon?tab=repositories" class="slide-link" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <g stroke="currentColor" fill="none" stroke-width="1">
-            <rect x="24" y="50" width="110" height="120" pathLength="1"/><rect x="34" y="60" width="110" height="120" pathLength="1" opacity=".5"/>
-            <rect x="160" y="70" width="60" height="70" pathLength="1"/><rect x="168" y="78" width="60" height="70" pathLength="1" opacity=".5"/><rect x="176" y="86" width="60" height="70" pathLength="1" opacity=".3"/>
-            <path d="M144 120L160 105M236 120L270 110" pathLength="1"/>
-          </g>
-          <circle cx="282" cy="110" r="12" fill="var(--gold)"/>
-        </svg>
-        <span class="mono vis-cap">sensitivity 94%</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="slide tone-dark" id="p-stock">
-    <div class="wrap slide-grid">
-      <div class="slide-copy">
-        <p class="mono">09 / 09 &nbsp;·&nbsp; Time series</p>
-        <h3>Stock prices, <em>LSTM forecasting</em></h3>
+        <p class="mono">06 / 06 &nbsp;·&nbsp; Time series</p>
+        <h3>Stock prices — <em>LSTM forecasting</em></h3>
         <p>An LSTM time-series model forecasting stock prices with a MAPE of 2.3%. Integrated with live market data via an API, with a Streamlit frontend.</p>
-        <div class="chips"><span>Analytics</span><span>Python</span><span>Time Series</span><span>Streamlit</span></div>
+        <div class="chips"><span>Python</span><span>Time Series</span><span>LSTM</span><span>Streamlit</span></div>
         <a href="https://github.com/rubenkagbanon?tab=repositories" class="slide-link" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <div class="slide-visual">
-        <svg viewBox="0 0 320 220" class="draw" aria-hidden="true">
-          <path d="M20 190H300M20 30V190" stroke="currentColor" stroke-width=".8" opacity=".4" pathLength="1"/>
-          <path d="M20 150L45 140L65 152L90 120L110 128L135 100L155 112L180 90L200 96" stroke="currentColor" fill="none" stroke-width="1.5" pathLength="1"/>
-          <path d="M200 96L225 80L250 86L275 64L300 70" stroke="var(--gold)" fill="none" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <path d="M200 96L225 66L250 66L275 44L300 46L300 94L275 86L250 104L225 96Z" fill="var(--gold)" opacity=".12"/>
-          <path d="M200 30V190" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 4" opacity=".5"/>
-        </svg>
-        <span class="mono vis-cap">MAPE 2.3%</span>
-      </div>
+      <div class="slide-visual vis" data-vis="stock"><span class="mono vis-cap">MAPE 2.3%</span></div>
     </div>
   </article>
+</section>
+
+<!-- ════════ EVERYTHING I'VE BUILT (grid + modal) ════════ -->
+<section class="shipped tone-light" id="shipped" data-tone="light">
+  <div class="wrap">
+    <p class="mono sec-label rv">§ 07 &nbsp;Deliverables</p>
+    <div class="shipped-head">
+      <h2 class="big-title split">Everything <em>I've built.</em></h2>
+      <p class="muted rv">Every project, by type. Click a card to open it.</p>
+    </div>
+    <div class="filters rv" id="filters">
+      <button class="active" data-f="all">All <sup>9</sup></button>
+      <button data-f="dev">Mobile &amp; Web <sup>3</sup></button>
+      <button data-f="ml">Machine Learning &amp; NLP <sup>3</sup></button>
+      <button data-f="analytics">Analytics &amp; Viz <sup>3</sup></button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
 </section>
 
 <!-- ════════ CERTIFICATIONS ════════ -->
 <section class="certs tone-light" id="certifications" data-tone="light">
   <div class="wrap">
-    <p class="mono sec-label rv">§ 07 &nbsp;Credentials</p>
+    <p class="mono sec-label rv">§ 08 &nbsp;Credentials</p>
     <h2 class="big-title split">Certified, <em>and verifiable.</em></h2>
     <ul class="cert-list">
       <li class="rv"><a href="https://coursera.org/share/075fa1116c928960bb119ff7c17ba340" target="_blank" rel="noopener"><span class="mono">2025</span><span class="mono">Google</span><span class="ct">Google <em>Data Analytics</em></span><span class="mono cv">Verified ↗</span></a></li>
@@ -578,8 +525,9 @@
 
 <!-- ════════ CONTACT ════════ -->
 <section class="contact tone-dark" id="contact" data-tone="dark">
-  <div class="wrap">
-    <p class="mono sec-label rv">§ 08 &nbsp;Contact</p>
+  <canvas class="globe" id="globe" aria-hidden="true"></canvas>
+  <div class="wrap contact-wrap">
+    <p class="mono sec-label rv">§ 09 &nbsp;Contact</p>
     <p class="contact-kicker rv"><em>Looking for a data profile that ships?</em></p>
     <h2 class="contact-title split">Let's build <em>what's next.</em></h2>
     <p class="contact-intro rv">I'm open to freelance projects, full-time roles and research collaborations in data analysis, data science, AI and mobile development. Write to me; I reply quickly.</p>
@@ -620,6 +568,27 @@
 </section>
 
 </main>
+
+<!-- ════════ PROJECT MODAL ════════ -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <div class="modal-vis vis tone-dark" id="modalVis"></div>
+    <div class="modal-info">
+      <div class="modal-top mono"><span id="modalMeta"></span><button class="modal-close" data-close>Close ✕</button></div>
+      <h3 id="modalTitle"></h3>
+      <p class="mono modal-tag" id="modalTag"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="chips" id="modalChips"></div>
+      <a class="slide-link" id="modalLink" target="_blank" rel="noopener"></a>
+      <div class="modal-nav mono">
+        <button id="modalPrev">← Previous</button>
+        <span id="modalCount"></span>
+        <button id="modalNext">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="script.js" defer></script>
 </body>
