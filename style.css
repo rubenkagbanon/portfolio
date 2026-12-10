@@ -197,7 +197,7 @@ body.ready .hero-lines { opacity: 1; }
 .corner.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; transform: translate(-30px, 30px); }
 .corner.bl { bottom: 26px; left: 0; border-right: 0; border-top: 0; transform: translate(30px, -30px); }
 .corner.br { bottom: 26px; right: 0; border-left: 0; border-top: 0; transform: translate(-30px, -30px); }
-.hero-photo figcaption { text-align: center; margin-top: 12px; font-size: 9.5px; color: var(--fg-2); }
+.hero-photo figcaption { white-space: nowrap; text-align: center; margin-top: 12px; font-size: 9.5px; color: var(--fg-2); }
 .hero-meta { display: grid; gap: 22px; font-size: 10.5px; line-height: 1.7; }
 .hero-meta dt { color: var(--fg-2); font-size: 9.5px; margin-bottom: 4px; }
 .hero-meta dd { text-transform: none; letter-spacing: .02em; }
@@ -559,7 +559,7 @@ blockquote em { color: var(--blue); }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
   .stat:nth-child(3) { padding-left: 0; }
   .about-grid { grid-template-columns: 1fr; }
-  .arch { max-width: 300px; }
+  .arch { max-width: 300px; width: 100%; margin-left: auto; margin-right: auto; justify-self: center; }
   .edu-item { grid-template-columns: 1fr; text-align: center; gap: 18px; align-content: center; }
   .edu-years { text-align: center; }
   .edu-desc { margin-left: auto; margin-right: auto; }
@@ -575,8 +575,11 @@ blockquote em { color: var(--blue); }
   .slide { position: relative; min-height: auto; padding: 90px 0; }
   .slide-grid { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
-  .modal-box { grid-template-columns: 1fr; max-height: 88vh; overflow-y: auto; }
-  .modal-vis { aspect-ratio: 16/10; }
+  .modal-box { grid-template-columns: minmax(0, 1fr); max-height: 88vh; overflow-y: auto; overflow-x: hidden; }
+  .modal-vis { aspect-ratio: 16/10; min-width: 0; }
+  .modal-vis:has(video) { aspect-ratio: auto; padding: 20px; }
+  .modal-vis video.tall { height: min(360px, 46vh); }
+  .modal-info { min-width: 0; }
   .cert-list li > * { grid-template-columns: 56px 1fr auto; }
   .cert-list li > * > :nth-child(2) { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
