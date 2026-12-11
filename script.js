@@ -502,15 +502,23 @@ const eduItems = $$('.edu-item');
 const eduCursor = $('.edu-cursor');
 const eduArrows = $$('.edu-arrow');
 let eduIdx = 0;
+// The last entry only gets a short share of the scroll, so the section
+// releases soon after its text is shown instead of lingering on it.
+const EDU_LAST = 0.35;
+const eduSpan = () => eduItems.length - 1 + EDU_LAST;
+// scrollable distance of the pinned section (sticky height, not innerHeight: they differ on iOS)
+const eduTotal = () => edu.offsetHeight - ($('.edu-sticky', edu)?.offsetHeight || window.innerHeight);
+// (entry index, 0..1 within it) -> section progress 0..1
+const eduProgress = (i, local) => (i + local * (i === eduItems.length - 1 ? EDU_LAST : 1)) / eduSpan();
 function updateEdu() {
   if (!edu) return;
   const r = edu.getBoundingClientRect();
-  const total = r.height - window.innerHeight;
-  const p = clamp(-r.top / total, 0, 1);
-  eduIdx = Math.min(eduItems.length - 1, Math.floor(p * eduItems.length));
+  const p = clamp(-r.top / eduTotal(), 0, 1);
+  const f = p * eduSpan();
+  eduIdx = Math.min(eduItems.length - 1, Math.floor(f));
   eduItems.forEach((it, i) => { it.classList.toggle('active', i === eduIdx); it.classList.toggle('past', i < eduIdx); });
   const it = eduItems[eduIdx];
-  const local = clamp(p * eduItems.length - eduIdx, 0, 1);
+  const local = clamp((f - eduIdx) / (eduIdx === eduItems.length - 1 ? EDU_LAST : 1), 0, 1);
   const year = +it.dataset.from + (+it.dataset.to - +it.dataset.from) * local;
   if (eduCursor) eduCursor.style.left = `${((year - 2020) / 7) * 100}%`;
   eduArrows[0].disabled = eduIdx === 0;
@@ -522,13 +530,12 @@ function updateEdu() {
 }
 // scroll position (px) of the education section for a progress 0..1
 function eduScrollFor(p) {
-  const total = edu.offsetHeight - window.innerHeight;
   const top = edu.getBoundingClientRect().top + window.scrollY;
-  return top + total * clamp(p, 0, 0.9999);
+  return top + eduTotal() * clamp(p, 0, 0.9999);
 }
 function eduGoTo(idx) {
   const next = clamp(idx, 0, eduItems.length - 1);
-  scrollToEl(eduScrollFor((next + 0.5) / eduItems.length));
+  scrollToEl(eduScrollFor(eduProgress(next, 0.5)));
 }
 eduArrows.forEach(btn => btn.addEventListener('click', () => eduGoTo(eduIdx + +btn.dataset.dir)));
 
@@ -540,7 +547,7 @@ if (edu && eduRuler && eduCursor) {
     const n = eduItems.length;
     for (let i = 0; i < n; i++) {
       const from = +eduItems[i].dataset.from, to = +eduItems[i].dataset.to;
-      if (year <= to || i === n - 1) return (i + clamp((year - from) / (to - from), 0, 1)) / n;
+      if (year <= to || i === n - 1) return eduProgress(i, clamp((year - from) / (to - from), 0, 1));
     }
     return 1;
   };
