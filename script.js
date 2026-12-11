@@ -505,6 +505,7 @@ let eduIdx = 0;
 // The last entry only gets a short share of the scroll, so the section
 // releases soon after its text is shown instead of lingering on it.
 const EDU_LAST = 0.35;
+let eduDragging = false;
 const eduSpan = () => eduItems.length - 1 + EDU_LAST;
 // scrollable distance of the pinned section (sticky height, not innerHeight: they differ on iOS)
 const eduTotal = () => edu.offsetHeight - ($('.edu-sticky', edu)?.offsetHeight || window.innerHeight);
@@ -520,7 +521,8 @@ function updateEdu() {
   const it = eduItems[eduIdx];
   const local = clamp((f - eduIdx) / (eduIdx === eduItems.length - 1 ? EDU_LAST : 1), 0, 1);
   const year = +it.dataset.from + (+it.dataset.to - +it.dataset.from) * local;
-  if (eduCursor) eduCursor.style.left = `${((year - 2020) / 7) * 100}%`;
+  // while the finger drags it, the cursor follows the finger, not the scroll
+  if (eduCursor && !eduDragging) eduCursor.style.left = `${((year - 2020) / 7) * 100}%`;
   eduArrows[0].disabled = eduIdx === 0;
   eduArrows[1].disabled = eduIdx === eduItems.length - 1;
   if (eduCursor) {
@@ -551,28 +553,46 @@ if (edu && eduRuler && eduCursor) {
     }
     return 1;
   };
-  const scrubTo = clientX => {
+  let pendingX = null, rafId = 0;
+  const applyScrub = () => {
+    rafId = 0;
+    if (pendingX === null) return;
     const r = eduRuler.getBoundingClientRect();
-    const year = 2020 + clamp((clientX - r.left) / r.width, 0, 1) * 7;
-    const y = eduScrollFor(yearToProgress(year));
-    if (lenis) lenis.scrollTo(y, { immediate: true });
+    const t = clamp((pendingX - r.left) / r.width, 0, 1);
+    pendingX = null;
+    // cursor moves 1:1 with the finger, instantly
+    eduCursor.style.left = `${t * 100}%`;
+    // the page (and the shown entry) follows underneath
+    const y = eduScrollFor(yearToProgress(2020 + t * 7));
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
     else window.scrollTo(0, y);
   };
-  let dragging = false;
+  const scrubTo = clientX => {
+    pendingX = clientX;
+    if (!rafId) rafId = requestAnimationFrame(applyScrub);
+  };
   eduRuler.addEventListener('pointerdown', e => {
-    dragging = true;
+    eduDragging = true;
     eduRuler.setPointerCapture(e.pointerId);
     eduRuler.classList.add('dragging');
     scrubTo(e.clientX);
     e.preventDefault();
   });
-  eduRuler.addEventListener('pointermove', e => { if (dragging) scrubTo(e.clientX); });
+  eduRuler.addEventListener('pointermove', e => {
+    if (!eduDragging) return;
+    e.preventDefault();
+    // use every intermediate touch point for a smoother track
+    const evs = e.getCoalescedEvents?.() || [];
+    scrubTo(evs.length ? evs[evs.length - 1].clientX : e.clientX);
+  });
   const endDrag = () => {
-    if (!dragging) return;
-    dragging = false;
+    if (!eduDragging) return;
+    eduDragging = false;
     eduRuler.classList.remove('dragging');
-    eduGoTo(eduIdx); // settle on the current entry
+    // the cursor stays where the finger left it
   };
+  // iOS Safari: make sure the page itself never pans while the finger is on the ruler
+  eduRuler.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   eduRuler.addEventListener('pointerup', endDrag);
   eduRuler.addEventListener('pointercancel', endDrag);
 

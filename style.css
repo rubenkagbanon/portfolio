@@ -301,6 +301,7 @@ blockquote em { color: var(--blue); }
 .edu-cursor { position: absolute; top: -3px; left: 0; width: 7px; height: 18px; border-radius: 4px; background: var(--gold); box-shadow: 0 0 22px var(--gold); transform: translateX(-50%); transition: left .25s linear, width .2s, box-shadow .2s; cursor: grab; outline: none; }
 .edu-cursor::before { content: ''; position: absolute; inset: -14px -16px; } /* larger touch target */
 .edu-cursor:hover, .edu-cursor:focus-visible { width: 10px; box-shadow: 0 0 0 3px rgba(255,255,255,.15), 0 0 26px var(--gold); }
+.edu-ruler::before { content: ''; position: absolute; inset: -18px 0 -10px; } /* taller zone for the finger */
 .edu-ruler.dragging, .edu-ruler.dragging .edu-cursor { cursor: grabbing; }
 .edu-ruler.dragging .edu-cursor { transition: width .2s, box-shadow .2s; width: 10px; }
 .edu-labels { position: absolute; left: 0; right: 0; top: 22px; display: flex; justify-content: space-between; color: var(--fg-2); font-size: 9.5px; }
