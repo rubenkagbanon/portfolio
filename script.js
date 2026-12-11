@@ -515,13 +515,70 @@ function updateEdu() {
   if (eduCursor) eduCursor.style.left = `${((year - 2020) / 7) * 100}%`;
   eduArrows[0].disabled = eduIdx === 0;
   eduArrows[1].disabled = eduIdx === eduItems.length - 1;
+  if (eduCursor) {
+    eduCursor.setAttribute('aria-valuenow', Math.floor(year));
+    eduCursor.setAttribute('aria-valuetext', `${it.querySelector('h3').textContent} — ${it.querySelector('.edu-degree').textContent.trim()}`);
+  }
 }
-eduArrows.forEach(btn => btn.addEventListener('click', () => {
-  const next = clamp(eduIdx + +btn.dataset.dir, 0, eduItems.length - 1);
+// scroll position (px) of the education section for a progress 0..1
+function eduScrollFor(p) {
   const total = edu.offsetHeight - window.innerHeight;
   const top = edu.getBoundingClientRect().top + window.scrollY;
-  scrollToEl(top + total * (next + 0.5) / eduItems.length);
-}));
+  return top + total * clamp(p, 0, 0.9999);
+}
+function eduGoTo(idx) {
+  const next = clamp(idx, 0, eduItems.length - 1);
+  scrollToEl(eduScrollFor((next + 0.5) / eduItems.length));
+}
+eduArrows.forEach(btn => btn.addEventListener('click', () => eduGoTo(eduIdx + +btn.dataset.dir)));
+
+/* drag the ruler cursor (finger or mouse) to scrub through the timeline */
+const eduRuler = $('.edu-ruler');
+if (edu && eduRuler && eduCursor) {
+  // year (2020–2027) -> section progress, inverse of the mapping in updateEdu
+  const yearToProgress = year => {
+    const n = eduItems.length;
+    for (let i = 0; i < n; i++) {
+      const from = +eduItems[i].dataset.from, to = +eduItems[i].dataset.to;
+      if (year <= to || i === n - 1) return (i + clamp((year - from) / (to - from), 0, 1)) / n;
+    }
+    return 1;
+  };
+  const scrubTo = clientX => {
+    const r = eduRuler.getBoundingClientRect();
+    const year = 2020 + clamp((clientX - r.left) / r.width, 0, 1) * 7;
+    const y = eduScrollFor(yearToProgress(year));
+    if (lenis) lenis.scrollTo(y, { immediate: true });
+    else window.scrollTo(0, y);
+  };
+  let dragging = false;
+  eduRuler.addEventListener('pointerdown', e => {
+    dragging = true;
+    eduRuler.setPointerCapture(e.pointerId);
+    eduRuler.classList.add('dragging');
+    scrubTo(e.clientX);
+    e.preventDefault();
+  });
+  eduRuler.addEventListener('pointermove', e => { if (dragging) scrubTo(e.clientX); });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    eduRuler.classList.remove('dragging');
+    eduGoTo(eduIdx); // settle on the current entry
+  };
+  eduRuler.addEventListener('pointerup', endDrag);
+  eduRuler.addEventListener('pointercancel', endDrag);
+
+  /* keyboard: arrows / Home / End on the focused cursor */
+  eduCursor.addEventListener('keydown', e => {
+    const map = { ArrowRight: eduIdx + 1, ArrowDown: eduIdx + 1, PageDown: eduIdx + 1,
+                  ArrowLeft: eduIdx - 1, ArrowUp: eduIdx - 1, PageUp: eduIdx - 1,
+                  Home: 0, End: eduItems.length - 1 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    eduGoTo(map[e.key]);
+  });
+}
 
 /* ═════════ EXPERIENCE: scroll-linked progress ═════════ */
 const flows = $$('.flow');

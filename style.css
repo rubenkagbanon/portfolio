@@ -297,9 +297,13 @@ blockquote em { color: var(--blue); }
 .edu-range { color: var(--gold); font-size: 10px; }
 .edu-ruler { position: relative; height: 44px; max-width: 1100px; width: 100%; margin: 0 auto; }
 .edu-ticks { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 1px, transparent 1px calc(100% / 42)); }
-.edu-cursor { position: absolute; top: -3px; left: 0; width: 7px; height: 18px; border-radius: 4px; background: var(--gold); box-shadow: 0 0 22px var(--gold); transform: translateX(-50%); transition: left .25s linear; }
+.edu-ruler { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.edu-cursor { position: absolute; top: -3px; left: 0; width: 7px; height: 18px; border-radius: 4px; background: var(--gold); box-shadow: 0 0 22px var(--gold); transform: translateX(-50%); transition: left .25s linear, width .2s, box-shadow .2s; cursor: grab; outline: none; }
+.edu-cursor::before { content: ''; position: absolute; inset: -14px -16px; } /* larger touch target */
+.edu-cursor:hover, .edu-cursor:focus-visible { width: 10px; box-shadow: 0 0 0 3px rgba(255,255,255,.15), 0 0 26px var(--gold); }
+.edu-ruler.dragging, .edu-ruler.dragging .edu-cursor { cursor: grabbing; }
+.edu-ruler.dragging .edu-cursor { transition: width .2s, box-shadow .2s; width: 10px; }
 .edu-labels { position: absolute; left: 0; right: 0; top: 22px; display: flex; justify-content: space-between; color: var(--fg-2); font-size: 9.5px; }
-
 /* ═════════ EXPERIENCE ═════════ */
 .exp { padding: clamp(100px, 16vh, 180px) 0; }
 .job { padding: clamp(50px, 8vh, 90px) 0; border-top: 1px solid var(--line); }
